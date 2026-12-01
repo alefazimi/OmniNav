@@ -1,0 +1,61 @@
+# Shipped values match the defaults in src/core/params.h. Omitted keys use those
+# defaults; unknown keys and invalid values fail. Durations here are in seconds.
+filter: cbf  # passthrough | limiter (circle) | cbf (oriented box)
+
+perception:
+  z_band_min_body_m: 0.0357  # Body-frame ground cutoff.
+  z_band_max_body_m: 0.4141  # Tallest collision geom + 5 cm.
+  self_hit_guard_m: 0.01     # Pad each axis of the swept box.
+
+mapping:
+  grid_window_m: 6.0         # World-aligned rolling window.
+  cell_m: 0.005              # Grid margin = cell size / sqrt(2).
+  snapshot_radius_m: 2.5
+  r_hold_m: 0.8456           # Suspend decay in the near-field blind zone.
+  ttl_s: 5.0                 # Countdown starts when a cell leaves the hold radius.
+  hit_confirm: 2             # Hits needed to mark a cell occupied.
+  confidence_max: 255        # Saturation; must be at least hit_confirm.
+  clear_enabled: true        # Clear only where a camera sees past an occupied cell.
+  clear_range_m: 3.0
+  clear_decrement: 2         # Confidence lost per seen-through frame.
+  clear_margin_m: 0.02       # Required distance seen past the cell.
+  clear_sectors: 120         # Uniform sectors across each camera's horizontal FOV.
+
+watchdog:
+  cmd_stale_s: 0.25
+  snapshot_stale_s: 0.50
+  degraded_speed_cap_mps: 0.2
+  degraded_cap_enabled: true  # Cap speed if the map is missing or stale.
+
+command:
+  v_max_mps: 0.5
+  w_max_radps: 1.0
+  a_cmd_accel_mps2: 5.0
+  a_cmd_decel_mps2: 20.0  # Faster release than acceleration.
+
+safety:
+  t_react_s: 0.15          # Sensing and processing latency.
+  tau_eff_s: 0.0414        # Measured forward-step tracking lag.
+  cbf_damping_zeta: 0.7    # Dimensionless damping; valid range [0.65, 5].
+  cbf_recovery_frac: 0.0   # 0 prevents further approach; 1 drives back to the margin.
+  omega_weight: 0.25       # Translation vs. yaw penalty [(m/s)^2/(rad/s)^2].
+  qp_n_sectors: 36         # One barrier row per bearing sector.
+  rho_slack: 1.0e3         # Penalty on shared slack.
+  qp_eps: 1.0e-4           # Absolute and relative OSQP tolerance.
+  qp_max_iter: 1500
+
+telemetry:
+  scalar_log_every_n_ticks: 4
+  status_log_every_n_ticks: 40
+  cbf_view_log_every_n_ticks: 8
+  log_all_cameras: true      # False records only the front camera.
+  log_obstacle_view: false   # Reconstruct from recorded depth on replay.
+  log_cbf_view: true         # Also captures QP geometry on the control tick.
+  obstacle_view_far_m: 3.0   # Display horizon.
+
+margins:
+  # The footprint margin sums these nonnegative terms and the grid margin.
+  eps_track_m: 0.009   # Forward-step overshoot and lateral drift; excludes undershoot.
+  eps_steer_m: 0.015   # Worst measured direction-change error + 20% headroom.
+  eps_stale_m: 0.005   # Obstacle motion between observations.
+  eps_inflate_m: 0.01  # Perception uncertainty.

@@ -1,0 +1,17 @@
+<mujoco model="mpo700_omni">
+  <!-- Generated robot (geometry, freejoint, cameras, damping, self-collision
+       excludes): regenerate via tools/convert_mpo700.py. This overlay owns
+       actuation only; scenes (floor, lights, obstacles) live in the files
+       that include it. -->
+  <include file="mpo_700.xml"/>
+  <actuator>
+    <position name="steer_fl" joint="mpo_700_caster_front_left_joint"  kp="1000" kv="45" ctrlrange="-1.6580628 1.6580628"/>
+    <position name="steer_fr" joint="mpo_700_caster_front_right_joint" kp="1000" kv="45" ctrlrange="-1.6580628 1.6580628"/>
+    <position name="steer_bl" joint="mpo_700_caster_back_left_joint"   kp="1000" kv="45" ctrlrange="-1.6580628 1.6580628"/>
+    <position name="steer_br" joint="mpo_700_caster_back_right_joint"  kp="1000" kv="45" ctrlrange="-1.6580628 1.6580628"/>
+    <velocity name="drive_fl" joint="mpo_700_wheel_front_left_joint"  kv="30"/>
+    <velocity name="drive_fr" joint="mpo_700_wheel_front_right_joint" kv="30"/>
+    <velocity name="drive_bl" joint="mpo_700_wheel_back_left_joint"   kv="30"/>
+    <velocity name="drive_br" joint="mpo_700_wheel_back_right_joint"  kv="30"/>
+  </actuator>
+</mujoco>

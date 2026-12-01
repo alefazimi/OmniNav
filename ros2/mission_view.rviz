@@ -1,0 +1,88 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Fixed Frame: map
+    Frame Rate: 20
+    Background Color: 35; 38; 42
+  Displays:
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot — estimated pose
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Map
+      Name: Persistent observed SLAM occupancy
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Alpha: 0.7
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Optimized persistent SLAM cloud
+      Enabled: true
+      Topic:
+        Value: /rtabmap/cloud_map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Style: Points
+      Size (Pixels): 2
+      Position Transformer: XYZ
+      Color Transformer: AxisColor
+      Axis: Z
+      Decay Time: 0
+    - Class: rviz_default_plugins/Path
+      Name: Nav2 global path
+      Enabled: true
+      Topic:
+        Value: /navigation/global_path
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Color: 255; 200; 60
+    - Class: rviz_default_plugins/Path
+      Name: SLAM graph-optimized trajectory
+      Enabled: true
+      Topic:
+        Value: /rtabmap/mapPath
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Color: 130; 255; 130
+    - Class: rviz_default_plugins/Marker
+      Name: Navigation task status
+      Enabled: true
+      Topic:
+        Value: /navigation/status_marker
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Executed estimated trajectory (online)
+      Enabled: true
+      Topic:
+        Value: /navigation/trajectory
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Color: 60; 220; 255
+    - Class: rviz_default_plugins/TF
+      Name: Estimated frames
+      Enabled: false
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetGoal
+      Topic: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Target Frame: base_link
+      Distance: 15
+      Pitch: 0.9
+      Yaw: 0.8
+Window Geometry:
+  Width: 1280
+  Height: 900

@@ -1,0 +1,36 @@
+% Include with \input{docs/start_goal.tex}; requires \usepackage{amsmath}.
+\subsection{Start--goal path planning}
+We consider a position-only query from start $s$ to goal $g$ on a planar
+occupancy map $M$. Let $\mathcal F(M)$ denote the union of traversable cells:
+a cell must be observed free and its centre must lie more than $0.55$\,m from
+the nearest occupied or out-of-map cell centre. Unknown cells are not
+traversable. Let $w_M(x)>0$ be the traversal cost per metre at position $x$,
+with larger values near inflated obstacles. For a piecewise linear path
+$\gamma$ parameterized by $u\in[0,1]$, the reference problem is
+\begin{equation}
+  \begin{aligned}
+    \min_{\gamma}\quad & \int_0^1 w_M(\gamma(u))\,\|\dot\gamma(u)\|_2\,du \\
+    \text{s.t.}\quad & \gamma(0)=s,\qquad \gamma(1)=g, \\
+                     & \gamma(u)\in\mathcal F(M)\quad \forall u\in[0,1].
+  \end{aligned}
+  \label{eq:omninav-start-goal}
+\end{equation}
+For $w_M\equiv1$ the objective is path length. If the endpoints are not
+connected in $\mathcal F(M)$, the query has no feasible solution on that map.
+
+In the jungle task, $s=(0,0)$\,m and $g=(26,5)$\,m in the initial map frame.
+The final goal is fixed, but the $0.10$\,m occupancy grid is built online.
+Each replan starts at the current estimated position and targets the centre
+of the goal cell if it is reachable by four-connected free cells. Otherwise
+the planner targets a reachable cell near unknown space, favouring progress
+toward $g$ and penalizing revisits. If no such target exists, the robot waits.
+Nav2 NavFn uses A* on the inflated costmap with a planner tolerance of
+$0.15$\,m; returned segments are checked against $\mathcal F(M)$ at spacings
+of at most half a cell. Equation~\eqref{eq:omninav-start-goal} states the
+objective, not an optimality guarantee for these discrete plans.
+
+A plan to an exploration point does not solve the final query. After tracking
+and local safety filtering, the mission reports arrival only when the estimated
+robot position $\hat p$ satisfies $\|\hat p-g\|_2<0.30$\,m before timeout
+($1800$\,s wall-clock from navigator startup). Arrival alone does not certify
+collision-free execution; obstacle contact is measured separately.

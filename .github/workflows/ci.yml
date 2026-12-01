@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'feat/**']
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    container: ros:humble-ros-base-jammy
+    strategy:
+      matrix:
+        ros: ['OFF', 'ON']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install profile dependencies
+        shell: bash
+        run: |
+          apt-get update
+          apt-get install -y cmake ninja-build build-essential git python3-venv python3-numpy libglfw3-dev libegl1-mesa-dev libgl1-mesa-dev libspdlog-dev libyaml-cpp-dev
+          if [[ '${{ matrix.ros }}' == ON ]]; then
+            apt-get install -y ros-humble-rtabmap-msgs ros-humble-nav2-msgs ros-humble-tf2-ros
+          fi
+          /usr/bin/python3 -m venv .venv
+          .venv/bin/pip install mujoco==3.10.0
+      - name: Build and check contracts
+        shell: bash
+        run: |
+          if [[ '${{ matrix.ros }}' == ON ]]; then source /opt/ros/humble/setup.bash; fi
+          cmake -S . -B build -G Ninja -DSWNAV_ROS2=${{ matrix.ros }} -DOMNINAV_TESTS=ON -DPython3_EXECUTABLE=/usr/bin/python3
+          cmake --build build --parallel 2
+          ctest --test-dir build --output-on-failure
+      - name: Build native simulator with recording enabled
+        if: matrix.ros == 'OFF'
+        shell: bash
+        run: |
+          cmake -S . -B build -DOmNAV_RERUN=ON
+          cmake --build build --target omninav_sim --parallel 2

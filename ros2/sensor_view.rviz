@@ -1,0 +1,113 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 35; 38; 42
+    Fixed Frame: world
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Reference grid (not a map)
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 50
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot — simulator truth
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      TF Prefix: ground_truth
+    - Class: rviz_default_plugins/TF
+      Name: Ground truth frames
+      Enabled: false
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Front depth
+      Enabled: true
+      Topic:
+        Value: /cameras/front/points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: FlatColor
+      Color: 85; 210; 255
+      Position Transformer: XYZ
+      Decay Time: 0.2
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Left depth
+      Enabled: true
+      Topic:
+        Value: /cameras/left/points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: FlatColor
+      Color: 120; 235; 120
+      Position Transformer: XYZ
+      Decay Time: 0.2
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Back depth
+      Enabled: true
+      Topic:
+        Value: /cameras/back/points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: FlatColor
+      Color: 255; 195; 85
+      Position Transformer: XYZ
+      Decay Time: 0.2
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Right depth
+      Enabled: true
+      Topic:
+        Value: /cameras/right/points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: FlatColor
+      Color: 230; 120; 245
+      Position Transformer: XYZ
+      Decay Time: 0.2
+    - Class: rviz_default_plugins/Path
+      Name: Trajectory — simulator truth, NOT SLAM
+      Enabled: true
+      Topic:
+        Value: /ground_truth/path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        Depth: 1
+      Line Style: Lines
+      Color: 255; 235; 80
+      Buffer Length: 1
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 8
+      Pitch: 0.8
+      Yaw: 0.8
+      Target Frame: ground_truth/base_link
+Window Geometry:
+  Width: 1280
+  Height: 900

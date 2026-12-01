@@ -1,0 +1,52 @@
+# Build artifacts
+build/
+build-*/
+cmake-build-*/
+CMakeUserPresets.json
+*.o
+*.a
+*.so
+*.dylib
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# MuJoCo / sim outputs
+*.mjb
+logs/
+*.rrd
+# Rerun viewer blueprint: derived, regenerate with tools/make_blueprint.py
+*.rbl
+
+# Editor / OS / tool-local state
+.DS_Store
+*.swp
+.idea/
+.vscode/
+.claude/
+MUJOCO_LOG.TXT
+
+# ImGui operator console: layout is fixed/computed each frame
+# (viz/console_window.cpp sets IniFilename = nullptr, so this shouldn't be
+# written at all) -- ignored defensively in case that ever regresses.
+imgui.ini
+
+# Internal working-notes / scratch directory: stays live on disk for local
+# development, but is not portfolio content, so it's untracked rather than
+# committed.
+.superpowers/
+
+# Reference research material (motion-planning background reading): not
+# portfolio content, and its prose also trips the clean-room gate's
+# banned-token grep -- keep excluded.
+docs/reference/
+
+# Observed SLAM databases and mission exports are session data
+maps/*/
